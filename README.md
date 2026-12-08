@@ -27,6 +27,7 @@ helpdesk/
 │
 └── docs/
     └── modelisation.md
+    └── bilan-j1.md
 
 4- Travail réalisé
 Activité 1 – Analyse et modélisation
