@@ -1,6 +1,6 @@
 <?php
 
-class User
+abstract class User
 {
     private int $id;
     private string $name;
@@ -29,5 +29,10 @@ class User
     public function getEmail(): string
     {
         return $this->email;
+    }
+
+    public function getDisplayName(): string
+    {
+        return $this->name;
     }
 }

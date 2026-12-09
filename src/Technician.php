@@ -11,7 +11,7 @@ class Technician extends User
         string $email,
         string $speciality
     ) {
-        parent :: __construct($id, $name, $email);
+        parent ::__construct($id, $name, $email);
         $this->speciality = $speciality;
     }
 
