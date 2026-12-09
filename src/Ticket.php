@@ -1,5 +1,9 @@
 <?php
-class Ticket
+require_once __DIR__ . '/User.php';
+require_once __DIR__ . '/Technician.php';
+require_once __DIR__ . '/Contract/NotifiableInterface.php';
+
+class Ticket implements NotifiableInterface
 {
     private int $id;
     private string $title;
@@ -101,10 +105,14 @@ class Ticket
     }
 
     $this->priority = $newPriority;
-}
+    }
+    
     public function close(): void
     {
         $this->status = "ferme";
     }
-
+    public function getNotificationMessage(): string
+    {
+        return "Le ticket #" . $this->id . " \"" . $this->title . "\" est actuellement " . $this->status . ".";
+    }
 }
