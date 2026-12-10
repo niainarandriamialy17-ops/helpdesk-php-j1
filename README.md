@@ -13,77 +13,43 @@ Vs Code
 Powershell
 GitHub
 
-3-Structure du projet
-helpdesk/
-│
-├── index.php
-├── README.md
-│
-├── src/
-│   └── Ticket.php
-│
-├── tests/
-│   └── test-ticket.php
-│
-└── docs/
-    └── modelisation.md
-    └── bilan-j1.md
 
-4- Travail réalisé
-Activité 1 – Analyse et modélisation
-Identification des objets métier du projet :
-Ticket
-Utilisateur
-Définition de leurs propriétés et de leurs comportements.
+3- Travail réalisé
+Jour 1 – Bases de la programmation orientée objet
 
-Activité 2 – Création de la classe Ticket
-Création de la classe Ticket.
-Déclaration des propriétés typées.
-Mise en place du constructeur.
-Création d'objets Ticket.
+ Analyse et modélisation des objets métier.
+ Création de la classe Ticket et de ses propriétés.
+ Mise en place du constructeur et des méthodes métier.
+ Encapsulation avec private et création des getters.
+ Validation des données et gestion des exceptions.
+ Réalisation d’un scénario complet de gestion de tickets.
 
-Activité 3 – Ajout des méthodes métier
-display() : afficher les informations du ticket.
-changeTitle() : modifier le titre.
-changePriority() : modifier la priorité.
-close() : fermer le ticket.
+Jour 2 – Programmation orientée objet avancée
 
-Activité 4 – Encapsulation et validation
-Protection des propriétés avec private.
-Création des getters.
-Refus des titres vides.
-Contrôle des priorités autorisées.
-Utilisation de InvalidArgumentException.
-Vérification de l'accès aux propriétés privées.
+ Création des classes User, Client, Technician, Ticket et Comment.
+ Mise en pratique de l’héritage avec extends.
+ Utilisation de protected et private.
+ Redéfinition des méthodes et utilisation de parent::.
+ Découverte des classes abstraites et des méthodes abstraites.
+ Création et utilisation d’interfaces.
+ Mise en pratique du polymorphisme et des relations entre objets..
 
-Activité 5 – Scénario Helpdesk complet
-Création de trois tickets différents :
-Ordinateur ne démarre plus.
-Problème de connexion Wi-Fi.
-Accès à la messagerie impossible.
+4-Exécution du projet
 
-Réalisation des opérations suivantes :
-Affichage des tickets.
-Modification de la priorité du premier ticket.
-Modification du titre du deuxième ticket.
-Fermeture du troisième ticket.
-Affichage de l'état final des tickets.
-
-5-Exécution du projet
 Pour exécuter le scénario principal :
 php index.php
 
 Pour exécuter les tests :
 php tests/test-ticket.php
 
-6-Division de GitHub
-- Initialisation du projet Helpdesk
-- Ajout de la madelisation :
-modelisation.md
-Ticket.php 
-test-ticket.php 
-- Implementation des methodes de gestion des tickets
-- Encapsulation des tickets
-- scénario Helpdesk
-- README
+5-Historique GitHub
+Le projet est suivi avec Git et GitHub afin de conserver l'historique des modifications et de séparer le travail par journée.
+main : branche principale.
+j1 : travail du jour 1.
+j2 : travail du jour 2.
+Chaque journée permet d'ajouter de nouvelles fonctionnalités et d'améliorer progressivement l'application.
 
+7-Évolution du projet
+Le projet évolue progressivement à travers plusieurs étapes :
+Jour 1 : découverte de la POO et création des premières classes.
+Jour 2 : héritage, interfaces, relations entre objets et polymorphisme.
