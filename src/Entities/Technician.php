@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/User.php';
+
+namespace App\Entities;
 
 class Technician extends User
 {
@@ -11,7 +12,7 @@ class Technician extends User
         string $email,
         string $speciality
     ) {
-        parent ::__construct($id, $name, $email);
+        parent::__construct($id, $name, $email);
         $this->speciality = $speciality;
     }
 

@@ -1,6 +1,7 @@
 <?php
+namespace App\Entities;
 
-abstract class User
+class User
 {
     private int $id;
     private string $name;
