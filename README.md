@@ -1,4 +1,4 @@
-PROJET HELPDESK - TP jour 1
+PROJET HELPDESK - TP 
 NOM : RANDRIAMIALINIAINA
 PRENOM : Tomefy
 CAMPUS : MONTPELLIER
@@ -34,6 +34,16 @@ Jour 2 – Programmation orientée objet avancée
  Création et utilisation d’interfaces.
  Mise en pratique du polymorphisme et des relations entre objets..
 
+**Jour 3 – Architecture en couches et séparation des responsabilités**
+
+Organisation du projet en plusieurs couches : Entities, Repositories, Services, Controllers et Exceptions.
+Mise en place des namespaces et de l'autoloading PSR-4 avec Composer.
+Création d'une interface de repository et d'un repository en mémoire.
+Développement du TicketService pour appliquer les règles métier.
+Création du TicketController pour gérer les actions sur les tickets.
+Intégration des différentes couches dans `public/index.php`.
+Vérification de la création, de la consultation et de la fermeture des tickets.
+
 4-Exécution du projet
 
 Pour exécuter le scénario principal :
@@ -42,14 +52,22 @@ php index.php
 Pour exécuter les tests :
 php tests/test-ticket.php
 
+Pour exécuter l'application intégrée du Jour 3 :
+php public/index.php
+
+Pour générer l'autoloader Composer :
+composer dump-autoload
+
 5-Historique GitHub
 Le projet est suivi avec Git et GitHub afin de conserver l'historique des modifications et de séparer le travail par journée.
 main : branche principale.
 j1 : travail du jour 1.
 j2 : travail du jour 2.
-Chaque journée permet d'ajouter de nouvelles fonctionnalités et d'améliorer progressivement l'application.
+j3 : travail du jour 3.
 
 7-Évolution du projet
 Le projet évolue progressivement à travers plusieurs étapes :
 Jour 1 : découverte de la POO et création des premières classes.
 Jour 2 : héritage, interfaces, relations entre objets et polymorphisme.
+Jour 3 : architecture en couches, repository en mémoire,
+services, contrôleurs et intégration des différentes couches.

@@ -1,0 +1,11 @@
+
+{
+    "name": "ipssi/helpdesk",
+    "description": "Projet Helpdesk PHP",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
