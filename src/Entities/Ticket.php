@@ -48,6 +48,11 @@ class Ticket implements NotifiableInterface
         return $this->title;
     }
 
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
     public function getPriority(): string
     {
         return $this->priority;
