@@ -61,3 +61,7 @@ echo "\nSuppression : " . ($deletedTicket === null ? "reussie" : "echec");
 $allTickets = $repository->findAll();
 
 echo "\nNombre total de tickets : " . count($allTickets);
+$unknownTicket = $repository->findById(999999);
+
+echo "\nTicket inexistant : "
+    . ($unknownTicket === null ? "non trouvé (OK)" : "erreur");
