@@ -4,44 +4,37 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Entities\User;
-use App\Repositories\InMemoryTicketRepository;
+use App\Entities\Ticket;
+use App\Repositories\TicketRepository;
 use App\Services\TicketService;
 use App\Controllers\TicketController;
 
-$repository = new InMemoryTicketRepository();
+$repository = new TicketRepository();
 $service = new TicketService($repository);
 $controller = new TicketController($service);
 
 $user = new User(1, "Alice", "alice@test.com");
 
-$ticket1 = $controller->store(
+$ticket1 = new Ticket(
+    0,
     "Écran noir au démarrage",
     "L'écran reste noir au démarrage.",
+    "normal",
+    "open",
     $user
 );
 
-$ticket2 = $controller->store(
-    "Problème de messagerie",
-    "La messagerie ne fonctionne plus.",
-    $user
-);
+$id = $controller->store($ticket1);
+
+echo "Ticket créé avec succès. ID : " . $id . "\n";
 
 echo "Liste des tickets :\n";
 var_dump($controller->index());
 
 echo "Premier ticket :\n";
-var_dump($controller->show($ticket1->getId()));
+var_dump($controller->show($id));
 
-$controller->close($ticket1->getId());
+$controller->changeStatus($id, "closed");
 
-echo "Liste après fermeture :\n";
-var_dump($controller->index());
-
-echo "Statut du premier ticket :\n";
-var_dump($controller->show($ticket1->getId())->getStatus());
-
-try {
-    $controller->close($ticket1->getId());
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n";
-}
+echo "Ticket après changement de statut :\n";
+var_dump($controller->show($id));

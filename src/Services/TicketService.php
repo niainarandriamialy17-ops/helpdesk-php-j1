@@ -2,38 +2,43 @@
 
 namespace App\Services;
 use App\Entities\Ticket;
-use App\Entities\User;
-use App\Repositories\TicketRepositoryInterface;
+use App\Repositories\TicketRepository;
 use App\Exceptions\TicketNotFoundException;
 
 class TicketService
 {
-    private TicketRepositoryInterface $repository;
+    private TicketRepository $repository;
 
-    public function __construct(TicketRepositoryInterface $repository)
+    public function __construct(TicketRepository $repository)
     {
         $this->repository = $repository;
     }
 
-    public function createTicket(string $title, string $description, User $user): Ticket
+    public function createTicket(Ticket $ticket): int
     {
-        if (trim($title) === '') {
-            throw new \InvalidArgumentException("Le titre est obligatoire.");
-        }
-
-        if (trim($description) === '') {
-            throw new \InvalidArgumentException("La description est obligatoire.");
-        }
-
-        $tickets = $this->repository->findAll();
-        $id = empty($tickets) ? 1 : max(array_keys($tickets)) + 1;
-
-        $ticket = new Ticket($id, $title, $description, "normale", "ouvert", $user);
-
-        return $this->repository->save($ticket);
+    if (trim($ticket->getTitle()) === '') {
+        throw new \InvalidArgumentException("Le titre est obligatoire.");
     }
 
-    public function getTicket(int $id): Ticket
+    if (strlen(trim($ticket->getDescription())) < 10) {
+        throw new \InvalidArgumentException("La description est trop courte.");
+    }
+
+    $priorities = ['low', 'normal', 'high', 'urgent'];
+
+    if (!in_array($ticket->getPriority(), $priorities, true)) {
+        throw new \InvalidArgumentException("Priorité invalide.");
+    }
+    
+    if (!$this->repository->userExists($ticket->getCreator()->getId())) {
+        throw new \InvalidArgumentException("L'utilisateur n'existe pas.");
+    }
+    if ($ticket->getStatus() !== 'open') {
+        throw new \InvalidArgumentException("Un nouveau ticket doit avoir le statut open.");
+    }
+        return $this->repository->create($ticket);
+    }
+    public function getTicket(int $id): array
     {
         $ticket = $this->repository->findById($id);
 
@@ -49,22 +54,20 @@ class TicketService
         return $this->repository->findAll();
     }
 
-    public function closeTicket(int $id): void
+    public function changeStatus(int $id, string $status): bool
     {
         $ticket = $this->getTicket($id);
 
-        if ($ticket->getStatus() === "ferme") {
-            throw new \InvalidArgumentException("Ce ticket est déjà fermé.");
+        $allowedStatuses = ['open', 'in_progress', 'waiting', 'closed'];
+
+        if (!in_array($status, $allowedStatuses, true)) {
+            throw new \InvalidArgumentException("Statut invalide.");
         }
 
-        $ticket->close();
-        $this->repository->save($ticket);
-    }
-
-    public function deleteTicket(int $id): void
-    {
-        if (!$this->repository->delete($id)) {
-            throw new TicketNotFoundException("Impossible de supprimer : ticket introuvable.");
+        if ($ticket['status'] === $status) {
+            throw new \InvalidArgumentException("Le ticket possède déjà ce statut.");
         }
+
+        return $this->repository->updateStatus($id, $status);
     }
 }

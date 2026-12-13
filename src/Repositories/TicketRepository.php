@@ -97,4 +97,26 @@ class TicketRepository
 
         return $stmt->rowCount() > 0;
     }
+    public function updateStatus(int $id, string $status): bool
+    {
+        $sql = "UPDATE tickets SET status = :status WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->execute([
+            'status' => $status,
+            'id' => $id
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
+    
+    public function userExists(int $userId): bool
+    {
+        $sql = "SELECT COUNT(*) FROM users WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $userId]);
+
+        return (int) $stmt->fetchColumn() > 0;
+    }
 }

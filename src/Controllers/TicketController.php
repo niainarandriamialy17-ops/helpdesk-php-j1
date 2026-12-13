@@ -18,19 +18,19 @@ class TicketController
         return $this->ticketService->getAllTickets();
     }
 
-    public function show(int $id): Ticket
+    public function show(int $id): array
     {
         return $this->ticketService->getTicket($id);
     }
-
-    public function store(string $title, string $description, User $user): Ticket
+    
+    public function store(Ticket $ticket): int
     {
-        return $this->ticketService->createTicket($title, $description, $user);
+        return $this->ticketService->createTicket($ticket);
     }
 
-    public function close(int $id): Ticket
+   public function changeStatus(int $id, string $status): array
     {
-        $this->ticketService->closeTicket($id);
+        $this->ticketService->changeStatus($id, $status);
 
         return $this->ticketService->getTicket($id);
     }
