@@ -1,90 +1,252 @@
-PROJET HELPDESK - TP 
+PROJET HELPDESK - TP
+
 NOM : RANDRIAMIALINIAINA
-PRENOM : Tomefy
+PRÉNOM : Tomefy
 CAMPUS : MONTPELLIER
 
-1-Présentation du projet
+1. Présentation du projet
+
 Le projet Helpdesk consiste à développer une première version d'une application interne de gestion des incidents informatiques.
-L'objectif est de permettre au service informatique de gérer les demandes des collaborateurs àtravers des tickets informatiques.
 
-2-Tecnhologies utlisées 
-PHP 8.4
-Vs Code
-Powershell
-GitHub
+L'objectif est de permettre au service informatique de gérer les demandes des collaborateurs à travers des tickets informatiques.
 
+2. Technologies utilisées
 
-3- Travail réalisé
-Jour 1 – Bases de la programmation orientée objet
+- PHP 8.4
+- MySQL
+- PDO
+- HTML / CSS
+- Bootstrap 5
+- Composer
+- Visual Studio Code
+- PowerShell
+- Git et GitHub
 
- Analyse et modélisation des objets métier.
- Création de la classe Ticket et de ses propriétés.
- Mise en place du constructeur et des méthodes métier.
- Encapsulation avec private et création des getters.
- Validation des données et gestion des exceptions.
- Réalisation d’un scénario complet de gestion de tickets.
+3. Travail réalisé
 
-Jour 2 – Programmation orientée objet avancée
+Jour 1 : Programmation orientée objet
 
- Création des classes User, Client, Technician, Ticket et Comment.
- Mise en pratique de l’héritage avec extends.
- Utilisation de protected et private.
- Redéfinition des méthodes et utilisation de parent::.
- Découverte des classes abstraites et des méthodes abstraites.
- Création et utilisation d’interfaces.
- Mise en pratique du polymorphisme et des relations entre objets..
+- Création de la classe Ticket.
+- Définition des propriétés privées.
+- Utilisation des getters et setters.
+- Validation des données.
+- Gestion des priorités et des statuts.
+- Création de tests.
 
-Jour 3 – Architecture en couches et séparation des responsabilités**
+Jour 2 : Gestion des utilisateurs et relations
 
-Organisation du projet en plusieurs couches : Entities, Repositories, Services, Controllers et Exceptions.
-Mise en place des namespaces et de l'autoloading PSR-4 avec Composer.
-Création d'une interface de repository et d'un repository en mémoire.
-Développement du TicketService pour appliquer les règles métier.
-Création du TicketController pour gérer les actions sur les tickets.
-Intégration des différentes couches dans `public/index.php`.
-Vérification de la création, de la consultation et de la fermeture des tickets.
+- Création de la classe User.
+- Création des classes Client et Technician.
+- Utilisation de l'héritage.
+- Création de la classe Comment.
+- Utilisation d'une interface NotifiableInterface.
+- Gestion des relations entre les utilisateurs, les tickets et les commentaires.
 
-Jour 4 – Base de données MySQL, authentification et sécurité**
+Jour 3 : Architecture en couches
 
-Création et configuration de la base de données MySQL.
-Mise en place de la connexion à la base de données avec PDO.
-Développement du TicketRepository avec les opérations CRUD : création, consultation, modification et suppression des tickets.
-Intégration du repository MySQL dans le TicketService.
-Mise en place de l'authentification des utilisateurs avec vérification des mots de passe hachés.
-Gestion des sessions utilisateur et protection des pages privées.
-Sécurisation des formulaires avec des jetons CSRF.
-Protection contre les injections SQL avec les requêtes préparées.
-Protection contre les attaques XSS avec htmlspecialchars().
-Mise en place du contrôle des droits d'accès aux tickets.
-Réalisation des tests de sécurité demandés dans le TP.
-4-Exécution du projet
+- Organisation du projet en plusieurs dossiers.
+- Utilisation des namespaces.
+- Mise en place de l'autoloading avec Composer.
+- Création des repositories.
+- Création des services.
+- Création des contrôleurs.
+- Utilisation d'un repository en mémoire.
 
-Pour exécuter le scénario principal :
-php index.php
+Jour 4 : Base de données et CRUD
 
-Pour exécuter les tests :
-php tests/test-ticket.php
+- Connexion à MySQL avec PDO.
+- Création de la base de données.
+- Création des tables users et tickets.
+- Utilisation des clés primaires et étrangères.
+- Mise en place des requêtes préparées.
+- Création des fonctionnalités CRUD.
+- Gestion de l'authentification et des sessions.
 
-Pour exécuter l'application intégrée du Jour 3 :
-php public/index.php
+Jour 5 : Tests, sécurité et interface
 
-Pour générer l'autoloader Composer :
+- Réalisation des tests fonctionnels.
+- Vérification des règles métier.
+- Protection contre les injections SQL.
+- Protection CSRF.
+- Utilisation de htmlspecialchars() contre les failles XSS.
+- Vérification des accès aux tickets.
+- Amélioration de l'interface avec Bootstrap 5.
+- Ajout des badges pour les priorités et les statuts.
+- Amélioration de l'affichage responsive.
+- Rédaction de la documentation et du rapport de recette.
+
+4. Exécution du projet
+
+4.1 Prérequis
+
+- PHP 8.4 ou supérieur.
+- MySQL.
+- Composer.
+- Extensions PHP PDO et PDO MySQL.
+
+4.2 Installation
+
+Cloner le dépôt GitHub :
+
+```bash
+git clone https://github.com/niainarandriamialy17-ops/helpdesk-php-j1.git
+```
+
+Accéder au dossier du projet :
+
+```bash
+cd helpdesk-php-j1
+```
+
+Installer les dépendances :
+
+```bash
+composer install
+```
+
+Générer l'autoload :
+
+```bash
 composer dump-autoload
+```
 
-5-Historique GitHub
-Le projet est suivi avec Git et GitHub afin de conserver l'historique des modifications et de séparer le travail par journée.
-main : branche principale.
-j1 : travail du jour 1.
-j2 : travail du jour 2.
-j3 : travail du jour 3.
-j4 : travail du jour 4.
+4.3 Initialisation de la base de données
 
-7-Évolution du projet
-Le projet évolue progressivement à travers plusieurs étapes :
-Jour 1 : découverte de la POO et création des premières classes.
-Jour 2 : héritage, interfaces, relations entre objets et polymorphisme.
-Jour 3 : architecture en couches, repository en mémoire,
-services, contrôleurs et intégration des différentes couches.
-Jour 4 : intégration de MySQL, opérations CRUD,
-authentification, gestion des sessions et sécurisation
-de l'application.
+Importer le fichier :
+
+`database/schema.sql`
+
+Ce fichier permet de créer la base de données helpdesk ainsi que les tables nécessaires au fonctionnement du projet.
+
+L'importation peut être effectuée avec phpMyAdmin ou un client MySQL.
+
+4.4 Configuration de la connexion
+
+Le fichier `.env.example` contient un exemple des paramètres de connexion :
+
+```text
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=helpdesk
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+```
+
+Les valeurs doivent être adaptées à l'environnement local.
+
+Le projet utilise `getenv()` pour récupérer les variables d'environnement. Le fichier `.env` n'est pas chargé automatiquement.
+
+Exemple de configuration sous PowerShell :
+
+```powershell
+$env:DB_HOST="127.0.0.1"
+$env:DB_PORT="3306"
+$env:DB_NAME="helpdesk"
+$env:DB_USER="root"
+$env:DB_PASSWORD="votre_mot_de_passe"
+```
+
+4.5 Lancement du serveur
+
+Depuis la racine du projet :
+
+```powershell
+php -S localhost:8000 -t public
+```
+
+Ouvrir ensuite le navigateur à l'adresse :
+
+`http://localhost:8000`
+
+4.6 Authentification
+
+L'application dispose d'une page de connexion.
+
+La page d'inscription n'est pas encore implémentée. Un utilisateur doit donc être présent dans la table `users`, avec un mot de passe enregistré sous forme de hash sécurisé.
+
+5. Tests
+
+Les fichiers de tests se trouvent dans le dossier `tests/`.
+
+Les tests disponibles sont :
+
+- `test-ticket.php` : tests de la classe Ticket.
+- `test-user.php` : tests de la classe User.
+- `test-relations.php` : tests des relations entre les entités.
+- `test-database.php` : vérification de la connexion à la base de données.
+- `test-auth-service.php` : vérification du service d'authentification.
+- `test-ticket-repository.php` : tests du repository des tickets.
+- `test-ticket-service.php` : tests du service des tickets.
+
+Exemple d'exécution :
+
+```powershell
+php tests/test-ticket-service.php
+```
+
+Les tests nécessitant une connexion à MySQL doivent être exécutés avec une base de données correctement configurée.
+
+Le test d'authentification nécessite notamment un utilisateur de test correspondant aux identifiants présents dans le fichier `test-auth-service.php`.
+
+6. Organisation du projet
+
+```text
+helpdesk-php-j1/
+│
+├── database/
+│   └── schema.sql
+│
+├── docs/
+│   ├── preuve-interface/
+│   ├── preuve-recette/
+│   ├── anomalies-j5.md
+│   ├── recette-j5.md
+│   └── revue-securite-j5.md
+│
+├── public/
+│   ├── index.php
+│   ├── login.php
+│   ├── logout.php
+│   └── ticket.php
+│
+├── src/
+│   ├── Controllers/
+│   ├── Database/
+│   ├── Entities/
+│   ├── Exceptions/
+│   ├── Repositories/
+│   └── Services/
+│
+├── tests/
+│   ├── test-auth-service.php
+│   ├── test-database.php
+│   ├── test-relations.php
+│   ├── test-ticket-repository.php
+│   ├── test-ticket-service.php
+│   ├── test-ticket.php
+│   └── test-user.php
+│
+├── examples/
+├── composer.json
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+7. Historique GitHub
+
+Le projet a été développé progressivement à travers plusieurs branches :
+
+- `main` : branche principale.
+- `j1` : travaux du jour 1.
+- `j2` : travaux du jour 2.
+- `j3` : travaux du jour 3.
+- `j4` : travaux du jour 4.
+- `j5` : travaux du jour 5.
+
+
+8. Dépôt GitHub
+
+Lien du dépôt :
+
+https://github.com/niainarandriamialy17-ops/helpdesk-php-j1
