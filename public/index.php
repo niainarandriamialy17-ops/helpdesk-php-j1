@@ -32,6 +32,10 @@ $user = new User(
     $_SESSION['user']['firstname'] . ' ' . $_SESSION['user']['lastname'],
     $_SESSION['user']['email']
 );
+$tickets = $controller->index(
+    (int) $_SESSION['user']['id'],
+    $_SESSION['user']['role']
+);
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -53,10 +57,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         throw new InvalidArgumentException('Données invalides.');
     }
 
+   try {
     $ticket = new Ticket(0, $title, $description, $priority, 'open', $user);
     $id = $controller->store($ticket);
 
     $message = "Ticket créé avec succès. ID : " . $id . " — Titre : " . $title;
+
+    } catch (\InvalidArgumentException $e) {
+    $message = $e->getMessage();
+    }
 }
 ?>
 
@@ -100,6 +109,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <button type="submit">Créer le ticket</button>
 </form>
+<h2>Liste des tickets</h2>
+
+<?php if (empty($tickets)): ?>
+    <p>Aucun ticket pour le moment.</p>
+<?php else: ?>
+
+    <?php foreach ($tickets as $ticket): ?>
+
+        <div>
+            <h3><?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+
+            <p>Description :
+                <?= htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>Priorité :
+                <?= htmlspecialchars($ticket['priority'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>Statut :
+                <?= htmlspecialchars($ticket['status'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>ID utilisateur :
+                <?= htmlspecialchars((string) $ticket['user_id'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+            <p>
+                <a href="ticket.php?id=<?= (int) $ticket['id'] ?>">
+                    Voir le détail
+                </a>
+            </p>
+        </div>
+
+        <hr>
+
+    <?php endforeach; ?>
+
+<?php endif; ?>
 
 <p><a href="logout.php">Se déconnecter</a></p>
 

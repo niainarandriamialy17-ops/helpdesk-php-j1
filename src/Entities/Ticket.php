@@ -3,6 +3,7 @@
 namespace App\Entities;
 
 use App\Contract\NotifiableInterface;
+use InvalidArgumentException;
 
 class Ticket implements NotifiableInterface
 {
