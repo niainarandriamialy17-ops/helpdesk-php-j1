@@ -38,12 +38,16 @@ class TicketService
     }
         return $this->repository->create($ticket);
     }
-    public function getTicket(int $id): array
+    public function getTicketForUser(int $id, int $userId, string $role): array
     {
         $ticket = $this->repository->findById($id);
 
         if ($ticket === null) {
             throw new TicketNotFoundException("Ticket introuvable.");
+        }
+
+        if ($role !== 'admin' && (int) $ticket['user_id'] !== $userId) {
+            throw new \RuntimeException("Accès interdit à ce ticket.");
         }
 
         return $ticket;
@@ -53,10 +57,25 @@ class TicketService
     {
         return $this->repository->findAll();
     }
-
-    public function changeStatus(int $id, string $status): bool
+    public function getTicketsForUser(int $userId, string $role): array
     {
-        $ticket = $this->getTicket($id);
+        if ($role === 'admin') {
+            return $this->repository->findAll();
+        }
+
+        if ($role === 'user') {
+            return $this->repository->findByUserId($userId);
+        }
+
+            return [];
+    }
+
+    public function changeStatus(int $id, string $status, int $userId, string $role): bool
+    {
+        $ticket = $this->getTicketForUser($id, $userId, $role);
+        if ($role !== 'admin') {
+            throw new \RuntimeException("Action non autorisée.");
+        }
 
         $allowedStatuses = ['open', 'in_progress', 'waiting', 'closed'];
 

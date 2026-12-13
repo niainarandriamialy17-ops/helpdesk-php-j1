@@ -7,12 +7,14 @@ session_set_cookie_params([
 ]);
 
 session_start();
-
 if (!isset($_SESSION['user'])) {
     header('Location: login.php');
     exit;
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Entities\User;
@@ -25,28 +27,81 @@ $repository = new TicketRepository();
 $service = new TicketService($repository);
 $controller = new TicketController($service);
 
-$user = new User(1, "Alice", "alice@test.com");
-
-$ticket1 = new Ticket(
-    0,
-    "Écran noir au démarrage",
-    "L'écran reste noir au démarrage.",
-    "normal",
-    "open",
-    $user
+$user = new User(
+    (int) $_SESSION['user']['id'],
+    $_SESSION['user']['firstname'] . ' ' . $_SESSION['user']['lastname'],
+    $_SESSION['user']['email']
 );
+$message = '';
 
-$id = $controller->store($ticket1);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = $_POST['csrf_token'] ?? '';
 
-echo "Ticket créé avec succès. ID : " . $id . "\n";
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+        http_response_code(403);
+        exit('Erreur CSRF : requête refusée.');
+    }
 
-echo "Liste des tickets :\n";
-var_dump($controller->index());
+    $title = $_POST['title'] ?? '';
+    $description = $_POST['description'] ?? '';
+    $priority = $_POST['priority'] ?? 'normal';
 
-echo "Premier ticket :\n";
-var_dump($controller->show($id));
+    if (!is_string($title) || !is_string($description) || !is_string($priority)) {
+        throw new InvalidArgumentException('Données invalides.');
+    }
 
-$controller->changeStatus($id, "closed");
+    $ticket = new Ticket(0, $title, $description, $priority, 'open', $user);
+    $id = $controller->store($ticket);
 
-echo "Ticket après changement de statut :\n";
-var_dump($controller->show($id));
+    $message = "Ticket créé avec succès. ID : " . $id . " — Titre : " . $title;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Helpdesk - Tickets</title>
+</head>
+<body>
+
+<h1>Créer un ticket</h1>
+
+<?php if ($message !== ''): ?>
+    <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+<?php endif; ?>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token"
+           value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+    <label for="title">Titre :</label>
+    <input type="text" id="title" name="title" required>
+
+    <br><br>
+
+    <label for="description">Description :</label>
+    <textarea id="description" name="description" required></textarea>
+
+    <br><br>
+
+    <label for="priority">Priorité :</label>
+    <select id="priority" name="priority">
+        <option value="low">Basse</option>
+        <option value="normal" selected>Normale</option>
+        <option value="high">Haute</option>
+        <option value="urgent">Urgente</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Créer le ticket</button>
+</form>
+
+<p><a href="logout.php">Se déconnecter</a></p>
+
+</body>
+</html>

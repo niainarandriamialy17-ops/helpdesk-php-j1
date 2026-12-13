@@ -13,25 +13,25 @@ class TicketController
     ) {
     }
 
-    public function index(): array
+    public function index(int $userId, string $role): array
     {
-        return $this->ticketService->getAllTickets();
+        return $this->ticketService->getTicketsForUser($userId, $role);
     }
 
-    public function show(int $id): array
-    {
-        return $this->ticketService->getTicket($id);
+    public function show(int $id, int $userId, string $role): array
+{
+        return $this->ticketService->getTicketForUser($id, $userId, $role);
     }
-    
+
     public function store(Ticket $ticket): int
     {
         return $this->ticketService->createTicket($ticket);
     }
 
-   public function changeStatus(int $id, string $status): array
+  public function changeStatus(int $id, string $status, int $userId, string $role): array
     {
-        $this->ticketService->changeStatus($id, $status);
+        $this->ticketService->changeStatus($id, $status, $userId, $role);
 
-        return $this->ticketService->getTicket($id);
+        return $this->ticketService->getTicketForUser($id, $userId, $role);
     }
 }
