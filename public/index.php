@@ -73,82 +73,137 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Helpdesk - Tickets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Helpdesk - Gestion des tickets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-<h1>Créer un ticket</h1>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.php">Helpdesk</a>
+        <a class="btn btn-outline-light btn-sm" href="logout.php">Se déconnecter</a>
+    </div>
+</nav>
 
-<?php if ($message !== ''): ?>
-    <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
-<?php endif; ?>
+<main class="container py-4">
 
-<form method="POST">
-    <input type="hidden" name="csrf_token"
-           value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+    <h1 class="mb-4">Gestion des tickets</h1>
 
-    <label for="title">Titre :</label>
-    <input type="text" id="title" name="title" required>
+    <?php if ($message !== ''): ?>
+        <div class="alert alert-info" role="alert">
+            <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
+        </div>
+    <?php endif; ?>
 
-    <br><br>
+    <section class="card mb-4">
+        <div class="card-header">
+            <h2 class="h5 mb-0">Créer un ticket</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <input type="hidden" name="csrf_token"
+                    value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 
-    <label for="description">Description :</label>
-    <textarea id="description" name="description" required></textarea>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Titre</label>
+                    <input type="text" class="form-control" id="title" name="title" required>
+                </div>
 
-    <br><br>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                </div>
 
-    <label for="priority">Priorité :</label>
-    <select id="priority" name="priority">
-        <option value="low">Basse</option>
-        <option value="normal" selected>Normale</option>
-        <option value="high">Haute</option>
-        <option value="urgent">Urgente</option>
-    </select>
+                <div class="mb-3">
+                    <label for="priority" class="form-label">Priorité</label>
+                    <select class="form-select" id="priority" name="priority">
+                        <option value="low">Basse</option>
+                        <option value="normal" selected>Normale</option>
+                        <option value="high">Haute</option>
+                        <option value="urgent">Urgente</option>
+                    </select>
+                </div>
 
-    <br><br>
+                <button type="submit" class="btn btn-primary">Créer le ticket</button>
+            </form>
+        </div>
+    </section>
 
-    <button type="submit">Créer le ticket</button>
-</form>
-<h2>Liste des tickets</h2>
+    <h2 class="h4 mb-3">Liste des tickets</h2>
 
-<?php if (empty($tickets)): ?>
-    <p>Aucun ticket pour le moment.</p>
-<?php else: ?>
+    <?php if (empty($tickets)): ?>
+        <div class="alert alert-secondary">Aucun ticket pour le moment.</div>
+    <?php else: ?>
 
-    <?php foreach ($tickets as $ticket): ?>
+        <div class="row g-3">
+            <?php foreach ($tickets as $ticket): ?>
+                <?php
+                $priorityColors = [
+                    'low' => 'secondary',
+                    'normal' => 'primary',
+                    'high' => 'warning',
+                    'urgent' => 'danger'
+                ];
 
-        <div>
-            <h3><?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                $statusLabels = [
+                    'open' => 'Ouvert',
+                    'in_progress' => 'En cours',
+                    'waiting' => 'En attente',
+                    'closed' => 'Fermé'
+                ];
 
-            <p>Description :
-                <?= htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8') ?>
-            </p>
+                $priorityLabels = [
+                    'low' => 'Basse',
+                    'normal' => 'Normale',
+                    'high' => 'Haute',
+                    'urgent' => 'Urgente'
+                ];
 
-            <p>Priorité :
-                <?= htmlspecialchars($ticket['priority'], ENT_QUOTES, 'UTF-8') ?>
-            </p>
+                $statusColors = [
+                    'open' => 'success',
+                    'in_progress' => 'primary',
+                    'waiting' => 'warning',
+                    'closed' => 'secondary'
+                ];
+                ?>
 
-            <p>Statut :
-                <?= htmlspecialchars($ticket['status'], ENT_QUOTES, 'UTF-8') ?>
-            </p>
+                <div class="col-12 col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5">
+                                <?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?>
+                            </h3>
 
-            <p>ID utilisateur :
-                <?= htmlspecialchars((string) $ticket['user_id'], ENT_QUOTES, 'UTF-8') ?>
-            </p>
-            <p>
-                <a href="ticket.php?id=<?= (int) $ticket['id'] ?>">
-                    Voir le détail
-                </a>
-            </p>
+                            <p><?= htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8') ?></p>
+
+                            <p>
+                                Priorité :
+                                <span class="badge text-bg-<?= $priorityColors[$ticket['priority']] ?? 'secondary' ?>">
+                                    <?= $priorityLabels[$ticket['priority']] ?? 'Inconnue' ?>
+                                </span>
+                            </p>
+
+                            <p>
+                                Statut :
+                                <span class="badge text-bg-<?= $statusColors[$ticket['status']] ?? 'secondary' ?>">
+                                    <?= $statusLabels[$ticket['status']] ?? 'Inconnu' ?>
+                                </span>
+                            </p>
+
+                            <a class="btn btn-outline-primary btn-sm"
+                                href="ticket.php?id=<?= (int) $ticket['id'] ?>">
+                                Voir le détail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
 
-        <hr>
+    <?php endif; ?>
 
-    <?php endforeach; ?>
-
-<?php endif; ?>
-
-<p><a href="logout.php">Se déconnecter</a></p>
+</main>
 
 </body>
 </html>

@@ -38,39 +38,93 @@ try {
     exit('Accès interdit à ce ticket.');
 }
 
+$priorityLabels = [
+    'low' => 'Basse',
+    'normal' => 'Normale',
+    'high' => 'Haute',
+    'urgent' => 'Urgente'
+];
+
+$priorityColors = [
+    'low' => 'secondary',
+    'normal' => 'primary',
+    'high' => 'warning',
+    'urgent' => 'danger'
+];
+
+$statusLabels = [
+    'open' => 'Ouvert',
+    'in_progress' => 'En cours',
+    'waiting' => 'En attente',
+    'closed' => 'Fermé'
+];
+
+$statusColors = [
+    'open' => 'success',
+    'in_progress' => 'primary',
+    'waiting' => 'warning',
+    'closed' => 'secondary'
+];
+
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Détail du ticket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-<h1>Détail du ticket</h1>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.php">Helpdesk</a>
+        <a class="btn btn-outline-light btn-sm" href="logout.php">Se déconnecter</a>
+    </div>
+</nav>
 
-<p>ID : <?= (int) $ticket['id'] ?></p>
+<main class="container py-4">
 
-<p>Titre :
-    <?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?>
-</p>
+    <h1 class="mb-4">Détail du ticket</h1>
 
-<p>Description :
-    <?= htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8') ?>
-</p>
+    <div class="card">
+        <div class="card-body">
 
-<p>Priorité :
-    <?= htmlspecialchars($ticket['priority'], ENT_QUOTES, 'UTF-8') ?>
-</p>
+            <p><strong>Identifiant :</strong> <?= (int) $ticket['id'] ?></p>
 
-<p>Statut :
-    <?= htmlspecialchars($ticket['status'], ENT_QUOTES, 'UTF-8') ?>
-</p>
+            <h2 class="h4">
+                <?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?>
+            </h2>
 
-<p>
-    <a href="index.php">Retour à la liste</a>
-</p>
+            <p>
+                <strong>Description :</strong><br>
+                <?= htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+
+            <p>
+                <strong>Priorité :</strong>
+                <span class="badge text-bg-<?= $priorityColors[$ticket['priority']] ?? 'secondary' ?>">
+                    <?= $priorityLabels[$ticket['priority']] ?? 'Inconnue' ?>
+                </span>
+            </p>
+
+            <p>
+                <strong>Statut :</strong>
+                <span class="badge text-bg-<?= $statusColors[$ticket['status']] ?? 'secondary' ?>">
+                    <?= $statusLabels[$ticket['status']] ?? 'Inconnu' ?>
+                </span>
+            </p>
+
+            <a href="index.php" class="btn btn-primary">
+                Retour à la liste
+            </a>
+
+        </div>
+    </div>
+
+</main>
 
 </body>
 </html>

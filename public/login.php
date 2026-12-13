@@ -19,6 +19,7 @@ if (isset($_SESSION['user'])) {
 }
 
 $error = '';
+
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -26,11 +27,13 @@ if (empty($_SESSION['csrf_token'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (
         !isset($_POST['csrf_token']) ||
+        !is_string($_POST['csrf_token']) ||
         !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
     ) {
         http_response_code(403);
         exit('Erreur CSRF : requête refusée.');
     }
+
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 
@@ -63,26 +66,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Connexion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion - Helpdesk</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-<h1>Connexion</h1>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="login.php">Helpdesk</a>
+    </div>
+</nav>
 
-<?php if ($error !== ''): ?>
-    <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
-<?php endif; ?>
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-5">
 
-<form method="POST">
-    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-    <label>E-mail :</label>
-    <input type="email" name="email" required>
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
 
-    <label>Mot de passe :</label>
-    <input type="password" name="password" required>
+                    <h1 class="h3 text-center mb-4">Connexion</h1>
 
-    <button type="submit">Se connecter</button>
-</form>
+                    <?php if ($error !== ''): ?>
+                        <div class="alert alert-danger" role="alert">
+                            <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <form method="POST">
+
+                        <input type="hidden" name="csrf_token"
+                            value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Adresse e-mail</label>
+                            <input type="email" class="form-control"
+                                id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <input type="password" class="form-control"
+                                id="password" name="password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Se connecter
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
 
 </body>
 </html>
