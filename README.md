@@ -34,7 +34,7 @@ Jour 2 – Programmation orientée objet avancée
  Création et utilisation d’interfaces.
  Mise en pratique du polymorphisme et des relations entre objets..
 
-**Jour 3 – Architecture en couches et séparation des responsabilités**
+Jour 3 – Architecture en couches et séparation des responsabilités**
 
 Organisation du projet en plusieurs couches : Entities, Repositories, Services, Controllers et Exceptions.
 Mise en place des namespaces et de l'autoloading PSR-4 avec Composer.
@@ -44,6 +44,19 @@ Création du TicketController pour gérer les actions sur les tickets.
 Intégration des différentes couches dans `public/index.php`.
 Vérification de la création, de la consultation et de la fermeture des tickets.
 
+Jour 4 – Base de données MySQL, authentification et sécurité**
+
+Création et configuration de la base de données MySQL.
+Mise en place de la connexion à la base de données avec PDO.
+Développement du TicketRepository avec les opérations CRUD : création, consultation, modification et suppression des tickets.
+Intégration du repository MySQL dans le TicketService.
+Mise en place de l'authentification des utilisateurs avec vérification des mots de passe hachés.
+Gestion des sessions utilisateur et protection des pages privées.
+Sécurisation des formulaires avec des jetons CSRF.
+Protection contre les injections SQL avec les requêtes préparées.
+Protection contre les attaques XSS avec htmlspecialchars().
+Mise en place du contrôle des droits d'accès aux tickets.
+Réalisation des tests de sécurité demandés dans le TP.
 4-Exécution du projet
 
 Pour exécuter le scénario principal :
@@ -64,6 +77,7 @@ main : branche principale.
 j1 : travail du jour 1.
 j2 : travail du jour 2.
 j3 : travail du jour 3.
+j4 : travail du jour 4.
 
 7-Évolution du projet
 Le projet évolue progressivement à travers plusieurs étapes :
@@ -71,3 +85,6 @@ Jour 1 : découverte de la POO et création des premières classes.
 Jour 2 : héritage, interfaces, relations entre objets et polymorphisme.
 Jour 3 : architecture en couches, repository en mémoire,
 services, contrôleurs et intégration des différentes couches.
+Jour 4 : intégration de MySQL, opérations CRUD,
+authentification, gestion des sessions et sécurisation
+de l'application.
